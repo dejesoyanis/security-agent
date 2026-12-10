@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sicherheitsreport</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <header class="site">
+    <p class="label">Privates Archiv</p>
+    <h1>Sicherheitsreport</h1>
+    <p class="muted">Veröffentlichte Meldungen, neueste zuerst, nach Schweizer Kalendertag.</p>
+  </header>
+  <section class="panel" aria-label="Laufstatus">
+    <div class="card">
+      <p class="label">Lauf</p>
+      <p class="{{ status_class }}">{{ status_line }}</p>
+      <p class="meta">{{ status_detail }}</p>
+    </div>
+    <div class="card">
+      <p class="label">NVD-Abdeckung</p>
+      <p>{{ nvd_coverage }}</p>
+    </div>
+    <div class="card">
+      <p class="label">Letzte Herstellerprüfung</p>
+      <p>{{ vendor_check }}</p>
+    </div>
+    <div class="card">
+      <p class="label">Ausstehende Reports</p>
+      <p>{{ pending }}</p>
+    </div>
+  </section>
+  {% if catalog_note != "" %}
+  <p class="meta">{{ catalog_note }}</p>
+  {% endif %}
+  {% if groups.is_empty() %}
+  <p class="empty">Noch keine veröffentlichten Reports.</p>
+  {% endif %}
+  {% for group in groups %}
+  <h2>{{ group.day }}</h2>
+  <ul class="days">
+    {% for item in group.items %}
+    <li class="report">
+      <a href="/reports/{{ item.id }}">{{ item.cve_id }}</a>
+      <div class="meta">{{ item.profile }} · {{ item.change }}</div>
+      <div>{{ item.preview }}</div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+  {% if next_href != "" %}
+  <p class="pager"><a href="{{ next_href }}">Ältere Meldungen</a></p>
+  {% endif %}
+</main>
+</body>
+</html>

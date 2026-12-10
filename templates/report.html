@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <p><a href="/">Alle Reports</a></p>
+  <p class="label">{{ profile }} {% if kind != "" %} / {{ kind }}{% endif %}</p>
+  <h1>{{ cve_id }}</h1>
+  {% if withdrawn %}<p class="status-warn">Zurückgezogen</p>{% endif %}
+  <p class="label">Kurzfassung (Modelltext)</p>
+  <p>{{ summary }}</p>
+  <h2>Fakten aus den Quellen</h2>
+  <dl>
+    {% for line in lines %}
+    <dt>Produktlinie</dt><dd>{{ line.name }}</dd>
+    <dt>Betroffener Bereich</dt><dd>{{ line.affected }}</dd>
+    <dt>Fixstand</dt><dd>{{ line.fixed }}</dd>
+    {% if line.published != "" %}<dt>Herstellerdatum</dt><dd>{{ line.published }}</dd>{% endif %}
+    {% if line.conflict != "" %}<dt>Widerspruch</dt><dd>{{ line.conflict }}</dd>{% endif %}
+    {% endfor %}
+    <dt>Bedingungen</dt><dd>{{ conditions }}</dd>
+    <dt>Eigene Installation</dt><dd>{{ own_installation }}</dd>
+    <dt>Veröffentlicht</dt><dd>{{ published_at }}</dd>
+    <dt>Modell</dt><dd>{{ model }}</dd>
+  </dl>
+  {% if predecessor != "" %}
+  <p>Vorgänger: <a href="/reports/{{ predecessor }}">{{ predecessor }}</a></p>
+  {% endif %}
+  <h2>Änderungen zum Vorgänger</h2>
+  {% if changes.is_empty() %}
+  <p>Keine Feldänderung gespeichert.</p>
+  {% else %}
+  <ul class="changes">
+    {% for change in changes %}
+    <li><strong>{{ change.field }}</strong>: {{ change.old_value }} → {{ change.new_value }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <h2>Belege</h2>
+  <ul class="evidence">
+    {% for evidence in evidence %}
+    <li class="report">
+      <p class="meta">{{ evidence.kind }} · Abruf {{ evidence.fetched_at }} · {{ evidence.hash }}</p>
+      {% if evidence.linked %}
+      <p><a href="{{ evidence.href }}">{{ evidence.href }}</a></p>
+      {% else %}
+      <p>{{ evidence.href }}</p>
+      {% endif %}
+      <pre>{{ evidence.excerpt }}</pre>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if nvd_linked %}
+  <p>NVD-Eintrag: <a href="{{ nvd_href }}">{{ nvd_href }}</a></p>
+  {% endif %}
+</main>
+</body>
+</html>

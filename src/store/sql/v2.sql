@@ -1,0 +1,1 @@
+ALTER TABLE reports ADD COLUMN render_version INTEGER NOT NULL DEFAULT 1;

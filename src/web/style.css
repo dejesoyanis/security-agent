@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light;
+  --ink: #1c2430;
+  --muted: #5c6b7a;
+  --line: #d5dde6;
+  --paper: #f4f7fb;
+  --card: #ffffff;
+  --accent: #1f4e79;
+  --warn: #8a4b08;
+  --ok: #1d6b3a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+main { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+header.site { margin-bottom: 24px; }
+h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 1.15rem; margin: 28px 0 8px; }
+a { color: var(--accent); }
+.panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 16px 0 28px;
+}
+.card, article, li.report {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.card { padding: 12px 14px; }
+.card p { margin: 4px 0 0; }
+.muted, .label { color: var(--muted); }
+.label { font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.status-ok { color: var(--ok); }
+.status-warn { color: var(--warn); }
+ul.days, ul.evidence, ul.changes { list-style: none; padding: 0; }
+li.report { padding: 12px 14px; margin: 8px 0; }
+li.report a { font-weight: 650; text-decoration: none; }
+.meta { color: var(--muted); font-size: 0.92rem; }
+dl { display: grid; grid-template-columns: 180px 1fr; gap: 6px 12px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+pre {
+  white-space: pre-wrap;
+  font: 0.92rem/1.45 ui-monospace, Consolas, monospace;
+  background: #f7f9fc;
+  border-radius: 8px;
+  padding: 10px;
+}
+.pager { margin-top: 20px; }
+.empty { padding: 16px; background: var(--card); border-radius: 10px; }
